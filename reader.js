@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-let chapters = [], cover = null, active = null, page = 0;
+let chapters = [], cover = null, coverElement = null, active = null, page = 0;
 const safePath = path => typeof path === 'string' && /^chapitres\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|jpe?g|webp)$/i.test(path);
 function validate(data) {
   if (!data || typeof data.titre !== 'string' || !Array.isArray(data.chapitres)) throw Error('Catalogue invalide.');
@@ -14,12 +14,14 @@ function validate(data) {
 }
 function showCatalogue(update = true) {
   active = null; $('lecteur').hidden = true; $('catalogue').hidden = false;
+  if (coverElement) coverElement.hidden = false;
   $('message').textContent = chapters.length ? 'Choisis un chapitre.' : 'Aucun chapitre publié pour le moment.';
   if (update) history.pushState(null, '', location.pathname);
 }
-function openChapter(c, p = 0, update = true) {
+function openChapter(c, p = 0, update = true, scrollToTop = true) {
   active = c; page = Math.max(0, Math.min(c.planches.length - 1, p));
   $('catalogue').hidden = true; $('lecteur').hidden = false;
+  if (coverElement) coverElement.hidden = true;
   $('chapitre').textContent = c.titre; $('message').textContent = '';
   $('compteur').textContent = `${page+1} / ${c.planches.length}`;
   $('planche').alt = `${c.titre} — planche ${page+1}`;
@@ -27,7 +29,7 @@ function openChapter(c, p = 0, update = true) {
   for (const id of ['precedent','precedent-bas']) $(id).disabled = page === 0;
   for (const id of ['suivant','suivant-bas']) $(id).disabled = page === c.planches.length-1;
   if (update) history.pushState(null, '', `?chapitre=${encodeURIComponent(c.id)}&page=${page+1}`);
-  window.scrollTo(0, 0);
+  if (scrollToTop) window.scrollTo(0, 0);
 }
 function fromUrl() {
   const params = new URLSearchParams(location.search);
@@ -35,7 +37,7 @@ function fromUrl() {
   const n = Number(params.get('page'));
   if (c) openChapter(c, Number.isSafeInteger(n) && n>0 ? n-1 : 0, false); else showCatalogue(false);
 }
-function move(delta) { if (active && page+delta >= 0 && page+delta < active.planches.length) openChapter(active, page+delta); }
+function move(delta) { if (active && page+delta >= 0 && page+delta < active.planches.length) openChapter(active, page+delta, true, false); }
 for (const id of ['precedent','precedent-bas']) $(id).addEventListener('click', () => move(-1));
 for (const id of ['suivant','suivant-bas']) $(id).addEventListener('click', () => move(1));
 $('retour').addEventListener('click', () => showCatalogue());
@@ -49,15 +51,15 @@ window.addEventListener('keydown', e => { if (active && !e.altKey && !e.ctrlKey 
     const data = validate(await response.json()); chapters = data.chapitres; cover = data.couverture || null;
     $('titre').textContent = data.titre; document.title = data.titre;
     if (cover) {
-      const coverSection = document.createElement('section');
-      coverSection.className = 'cover-hero';
-      coverSection.setAttribute('aria-label', 'Couverture');
+      coverElement = document.createElement('section');
+      coverElement.className = 'cover-hero';
+      coverElement.setAttribute('aria-label', 'Couverture');
       const coverImg = document.createElement('img');
       coverImg.src = cover.image;
       coverImg.alt = cover.titre;
       coverImg.loading = 'lazy';
-      coverSection.append(coverImg);
-      $('catalogue').parentNode.insertBefore(coverSection, $('catalogue'));
+      coverElement.append(coverImg);
+      $('catalogue').parentNode.insertBefore(coverElement, $('catalogue'));
     }
     for (const c of chapters) {
       const b = document.createElement('button');
