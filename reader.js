@@ -1,12 +1,13 @@
 'use strict';
 const $ = id => document.getElementById(id);
-let chapters = [], active = null, page = 0;
+let chapters = [], cover = null, active = null, page = 0;
 const safePath = path => typeof path === 'string' && /^chapitres\/[a-z0-9_-]+\/[a-z0-9_-]+\.(png|jpe?g|webp)$/i.test(path);
 function validate(data) {
   if (!data || typeof data.titre !== 'string' || !Array.isArray(data.chapitres)) throw Error('Catalogue invalide.');
+  if (data.couverture && (typeof data.couverture !== 'object' || typeof data.couverture.image !== 'string' || !safePath(data.couverture.image))) throw Error('Couverture invalide.');
   const ids = new Set();
   for (const c of data.chapitres) {
-    if (!c || typeof c.id !== 'string' || !/^[a-z0-9_-]+$/.test(c.id) || ids.has(c.id) || typeof c.titre !== 'string' || !Array.isArray(c.planches) || !c.planches.length || !c.planches.every(safePath) || new Set(c.planches).size !== c.planches.length || (c.couverture !== undefined && !safePath(c.couverture))) throw Error('Chapitre invalide.');
+    if (!c || typeof c.id !== 'string' || !/^[a-z0-9_-]+$/.test(c.id) || ids.has(c.id) || typeof c.titre !== 'string' || !Array.isArray(c.planches) || !c.planches.length || !c.planches.every(safePath) || new Set(c.planches).size !== c.planches.length) throw Error('Chapitre invalide.');
     ids.add(c.id);
   }
   return data;
@@ -45,8 +46,19 @@ window.addEventListener('keydown', e => { if (active && !e.altKey && !e.ctrlKey 
   try {
     const response = await fetch('chapitres.json', {cache:'no-cache'});
     if (!response.ok) throw Error('Catalogue inaccessible.');
-    const data = validate(await response.json()); chapters = data.chapitres;
+    const data = validate(await response.json()); chapters = data.chapitres; cover = data.couverture || null;
     $('titre').textContent = data.titre; document.title = data.titre;
+    if (cover) {
+      const coverSection = document.createElement('section');
+      coverSection.className = 'cover-hero';
+      coverSection.setAttribute('aria-label', 'Couverture');
+      const coverImg = document.createElement('img');
+      coverImg.src = cover.image;
+      coverImg.alt = cover.titre;
+      coverImg.loading = 'lazy';
+      coverSection.append(coverImg);
+      $('catalogue').parentNode.insertBefore(coverSection, $('catalogue'));
+    }
     for (const c of chapters) {
       const b = document.createElement('button');
       if (c.couverture) {const img = document.createElement('img'); img.src=c.couverture; img.alt=''; img.loading='lazy'; b.append(img);}

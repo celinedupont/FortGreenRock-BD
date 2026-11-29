@@ -1,12 +1,11 @@
 {
   "titre": "Fort Green Rock",
+  "couverture": {
+    "id": "couverture",
+    "titre": "Couverture",
+    "image": "chapitres/chapitre_000/planche_001.png"
+  },
   "chapitres": [
-    {
-      "id": "chapitre_000",
-      "titre": "Couverture",
-      "couverture": "chapitres/chapitre_000/planche_001.png",
-      "planches": ["chapitres/chapitre_000/planche_001.png"]
-    },
     {
       "id": "chapitre_001",
       "titre": "Le silence de GreenRock",
