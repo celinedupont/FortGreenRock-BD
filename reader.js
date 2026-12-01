@@ -27,7 +27,13 @@ function openChapter(c, p = 0, update = true, scrollToTop = true) {
   $('planche').alt = `${c.titre} — planche ${page+1}`;
   $('planche').src = c.planches[page];
   for (const id of ['precedent','precedent-bas']) $(id).disabled = page === 0;
-  for (const id of ['suivant','suivant-bas']) $(id).disabled = page === c.planches.length-1;
+  const atChapterEnd = page === c.planches.length - 1;
+  const nextChapter = chapters[chapters.indexOf(c) + 1];
+  for (const id of ['suivant','suivant-bas']) {
+    const button = $(id);
+    button.disabled = atChapterEnd && !nextChapter;
+    button.textContent = atChapterEnd && nextChapter ? 'Chapitre suivant →' : 'Suivante →';
+  }
   if (update) history.pushState(null, '', `?chapitre=${encodeURIComponent(c.id)}&page=${page+1}`);
   if (scrollToTop) window.scrollTo(0, 0);
 }
@@ -37,7 +43,16 @@ function fromUrl() {
   const n = Number(params.get('page'));
   if (c) openChapter(c, Number.isSafeInteger(n) && n>0 ? n-1 : 0, false); else showCatalogue(false);
 }
-function move(delta) { if (active && page+delta >= 0 && page+delta < active.planches.length) openChapter(active, page+delta, true, false); }
+function move(delta) {
+  if (!active) return;
+  const nextPage = page + delta;
+  if (nextPage >= 0 && nextPage < active.planches.length) {
+    openChapter(active, nextPage, true, false);
+  } else if (nextPage === active.planches.length) {
+    const nextChapter = chapters[chapters.indexOf(active) + 1];
+    if (nextChapter) openChapter(nextChapter);
+  }
+}
 for (const id of ['precedent','precedent-bas']) $(id).addEventListener('click', () => move(-1));
 for (const id of ['suivant','suivant-bas']) $(id).addEventListener('click', () => move(1));
 $('retour').addEventListener('click', () => showCatalogue());
