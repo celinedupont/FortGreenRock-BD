@@ -13,9 +13,9 @@
     <p id="message" role="status">Chargement des chapitres…</p>
     <section id="catalogue" aria-label="Chapitres" hidden></section>
     <section id="lecteur" aria-label="Lecteur de BD" hidden>
-      <div class="toolbar"><button id="retour">Tous les chapitres</button><h2 id="chapitre"></h2><button id="mode-cases" type="button" aria-pressed="false" hidden>Case par case</button></div>
+      <div class="toolbar"><button id="retour">Tous les chapitres</button><h2 id="chapitre"></h2><div class="modes" role="group" aria-label="Mode de consultation"><button type="button" data-mode="planche" aria-pressed="true">Par planche</button><button type="button" data-mode="cases" aria-pressed="false" hidden>Par case (swipe)</button><button type="button" data-mode="vertical" aria-pressed="false">Défilement vertical</button></div></div>
       <div class="navigation"><button id="precedent">← Précédente</button><span id="compteur" aria-live="polite"></span><button id="suivant">Suivante →</button></div>
-      <div id="zone-lecture"><div id="cadre-planche"><img id="planche" alt="" decoding="async" draggable="false"></div></div>
+      <div id="zone-lecture"><div id="cadre-planche"><img id="planche" alt="" decoding="async" draggable="false"></div><div id="planches-verticales" hidden></div></div>
       <div class="navigation"><button id="precedent-bas">← Précédente</button><button id="suivant-bas">Suivante →</button></div>
     </section>
   </main>
