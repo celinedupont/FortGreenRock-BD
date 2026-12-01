@@ -113,7 +113,7 @@ function move(delta) {
   }
   const adjacentChapter = chapters[chapters.indexOf(active) + delta];
   if (adjacentChapter) {
-    openChapter(adjacentChapter, delta < 0 ? adjacentChapter.planches.length - 1 : 0, true, true, entryPanel);
+    openChapter(adjacentChapter, delta < 0 ? adjacentChapter.planches.length - 1 : 0, true, false, entryPanel);
   }
 }
 let swipeStart = null;
