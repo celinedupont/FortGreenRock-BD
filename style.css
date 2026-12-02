@@ -1,6 +1,12 @@
 :root{color-scheme:dark;--bg:#1b1e20;--panel:#292e31;--ink:#f2eee6;--accent:#e9cc91}
 
-#mode-cases[aria-pressed="true"] {
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.modes [aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -29,4 +35,41 @@
   max-width: none;
   margin: 0;
 }
+
+#planches-verticales {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+}
+
+#planches-verticales .vertical-page {
+  width: 100%;
+}
+
+#planches-verticales img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  background: #101213;
+}
+
+#planches-verticales .vertical-case {
+  position: relative;
+  width: 100%;
+  max-width: var(--case-max-width);
+  aspect-ratio: var(--case-ratio);
+  overflow: hidden;
+  background: #101213;
+}
+
+#planches-verticales .vertical-case img {
+  position: absolute;
+  inset: var(--source-top) auto auto var(--source-left);
+  width: var(--source-width);
+  height: var(--source-height);
+  max-width: none;
+  margin: 0;
+}
+
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}header,main{max-width:950px;margin:auto;padding:1rem}header{border-bottom:1px solid #555}h1,h2,p{margin:.4rem 0 1rem}h1{color:var(--accent);font-size:clamp(1.7rem,5vw,2.6rem)}header p{color:#c6c6c6}button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid #777;border-radius:.5rem;padding:.65rem .8rem;cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}button:disabled{opacity:.45;cursor:default}.cover-hero{margin:0 -1rem 2rem;overflow:hidden}.cover-hero img{display:block;width:auto;max-width:100%;max-height:80vh;margin:0 auto}#catalogue{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}#catalogue button{display:flex;flex-direction:column;text-align:left;gap:.6rem;padding:1rem}#catalogue img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#141619}#planche{display:block;width:100%;height:auto;margin:1rem auto;background:#101213} .toolbar,.navigation{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}.toolbar h2{margin:0}.navigation{margin:.75rem 0}#compteur{font-variant-numeric:tabular-nums}[hidden]{display:none!important} @media(max-width:480px){main,header{padding:.65rem}.navigation button{font-size:.9rem;padding:.55rem}}
