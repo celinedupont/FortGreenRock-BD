@@ -33,6 +33,24 @@
         "chapitres/chapitre_002/planche_007.png",
         "chapitres/chapitre_002/planche_008.png"
       ]
+    },
+    {
+      "id": "chapitre_003",
+      "titre": "La traversée de la jungle",
+      "planches": [
+        "chapitres/chapitre_003/planche_001.png",
+        "chapitres/chapitre_003/planche_002.png",
+        "chapitres/chapitre_003/planche_003.png",
+        "chapitres/chapitre_003/planche_004.png",
+        "chapitres/chapitre_003/planche_005.png",
+        "chapitres/chapitre_003/planche_006.png",
+        "chapitres/chapitre_003/planche_007.png",
+        "chapitres/chapitre_003/planche_008.png",
+        "chapitres/chapitre_003/planche_009.png",
+        "chapitres/chapitre_003/planche_010.png",
+        "chapitres/chapitre_003/planche_011.png",
+        "chapitres/chapitre_003/planche_012.png"
+      ]
     }
   ]
 }
